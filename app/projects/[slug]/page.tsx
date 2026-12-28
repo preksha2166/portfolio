@@ -61,8 +61,21 @@ async function ProjectBody({ params }: { params: Promise<{ slug: string }> }) {
   const related = projects.filter((x) => x.slug !== p.slug && x.category === p.category).slice(0, 3);
   const [c1, c2] = CATEGORY_COLORS[p.category];
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    name: p.title,
+    description: p.description,
+    codeRepository: p.repo,
+    programmingLanguage: p.stack.slice(0, 3),
+    dateCreated: String(p.year),
+    author: { "@type": "Person", name: profile.name, url: profile.siteUrl },
+    url: `${profile.siteUrl}/projects/${p.slug}`,
+  };
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <main className="relative">
         <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[700px] overflow-hidden">
           <div className="bg-grid absolute inset-0 opacity-50" />
