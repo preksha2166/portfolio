@@ -29,7 +29,7 @@ export function Journey({ timeline }: { timeline: TimelineItem[] }) {
   return (
     <Section id="experience">
       <SectionHeading
-        index="04"
+        index="05"
         eyebrow="Journey"
         title="Where I've"
         accent="learned & worked."
@@ -128,7 +128,7 @@ export function Recognition({ achievements }: { achievements: Achievement[] }) {
   return (
     <Section id="achievements" className="!pt-0">
       <SectionHeading
-        index="05"
+        index="06"
         eyebrow="Recognition"
         title="Hackathons, patent"
         accent="& research."

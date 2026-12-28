@@ -7,13 +7,20 @@ import { fmtDate } from "@/lib/utils";
 import { BrandIcon } from "./BrandIcon";
 import { Reveal, Section, SectionHeading, onSpotlightMove } from "./ui";
 
+/** Ask Medium's CDN for a right-sized WebP instead of the 1024px original. */
+function sized(url: string, w: number) {
+  if (!url.includes("cdn-images-1.medium.com")) return url;
+  const id = url.split("/").pop();
+  return `https://cdn-images-1.medium.com/v2/resize:fit:${w}/format:webp/${id}`;
+}
+
 export function Writing({ posts, profileUrl }: { posts: MediumPost[]; profileUrl: string }) {
   const [lead, ...rest] = posts;
   if (!lead) return null;
   return (
     <Section id="writing">
       <SectionHeading
-        index="08"
+        index="09"
         eyebrow="Writing"
         title="Notes from"
         accent="the build."
@@ -41,7 +48,7 @@ export function Writing({ posts, profileUrl }: { posts: MediumPost[]; profileUrl
           >
             {lead.thumbnail && (
               <div className="relative aspect-[16/9] overflow-hidden border-b border-line bg-bg-2">
-                <img src={lead.thumbnail} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <img src={sized(lead.thumbnail, 800)} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                 <span className="glass absolute top-4 left-4 rounded-full px-3 py-1 text-xs">Latest</span>
               </div>
             )}
@@ -72,7 +79,7 @@ export function Writing({ posts, profileUrl }: { posts: MediumPost[]; profileUrl
                 className="group flex items-center gap-4 rounded-2xl border border-line bg-surface p-3 pr-4 transition-all hover:border-line-strong hover:bg-surface-2"
               >
                 <div className="size-20 shrink-0 overflow-hidden rounded-xl bg-bg-2">
-                  {p.thumbnail && <img src={p.thumbnail} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" />}
+                  {p.thumbnail && <img src={sized(p.thumbnail, 200)} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" />}
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="text-xs text-muted">

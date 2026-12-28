@@ -76,7 +76,7 @@ export function Skills({
   return (
     <Section id="skills">
       <SectionHeading
-        index="03"
+        index="04"
         eyebrow="Skills"
         title="The toolkit behind"
         accent="the work."

@@ -69,7 +69,7 @@ export function Contact({ email, socials }: { email: string; socials: Social[] }
         <div className="grid gap-12 lg:grid-cols-[1fr_1.05fr]">
           <Reveal>
             <p className="eyebrow mb-5 flex items-center gap-3">
-              <span className="grad-text font-semibold">09</span>
+              <span className="grad-text font-semibold">10</span>
               <span className="h-px w-8 bg-line-strong" />
               Contact
             </p>

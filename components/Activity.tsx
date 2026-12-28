@@ -198,7 +198,7 @@ export function Activity({
   return (
     <Section id="activity">
       <SectionHeading
-        index="07"
+        index="08"
         eyebrow="Activity"
         title="Building"
         accent="in public."

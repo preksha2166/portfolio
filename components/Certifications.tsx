@@ -52,7 +52,7 @@ export function Certifications({ certs }: { certs: Certification[] }) {
   return (
     <Section id="certifications">
       <SectionHeading
-        index="06"
+        index="07"
         eyebrow="Certifications"
         title="Always"
         accent="learning."

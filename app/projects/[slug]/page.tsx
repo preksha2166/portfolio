@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Calendar, Layers, Trophy, Users } from "lucide-react";
 import { BrandIcon } from "@/components/BrandIcon";
 import { Footer } from "@/components/Footer";
@@ -26,7 +27,31 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
   };
 }
 
-export default async function ProjectPage({ params }: PageProps<"/projects/[slug]">) {
+export default function ProjectPage({ params }: PageProps<"/projects/[slug]">) {
+  // the shell (nav + footer) is shared by every project link; the body streams in inside Suspense
+  return (
+    <>
+      <Nav items={paletteItems()} initials={profile.initials} />
+      <Suspense fallback={<ProjectSkeleton />}>
+        <ProjectBody params={params} />
+      </Suspense>
+      <Footer />
+    </>
+  );
+}
+
+function ProjectSkeleton() {
+  return (
+    <main className="mx-auto w-full max-w-6xl animate-pulse px-5 pt-32 pb-20 sm:px-8">
+      <div className="h-4 w-28 rounded bg-surface-2" />
+      <div className="mt-10 h-14 w-2/3 rounded-2xl bg-surface-2" />
+      <div className="mt-5 h-6 w-1/2 rounded bg-surface-2" />
+      <div className="mt-12 aspect-[16/8] w-full rounded-[32px] bg-surface-2" />
+    </main>
+  );
+}
+
+async function ProjectBody({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const idx = projects.findIndex((x) => x.slug === slug);
   if (idx < 0) notFound();
@@ -38,7 +63,6 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
   return (
     <>
-      <Nav items={paletteItems()} initials={profile.initials} />
       <main className="relative">
         <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[700px] overflow-hidden">
           <div className="bg-grid absolute inset-0 opacity-50" />
@@ -188,7 +212,6 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           </nav>
         </article>
       </main>
-      <Footer />
     </>
   );
 }

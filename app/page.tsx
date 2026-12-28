@@ -1,4 +1,5 @@
 import { About } from "@/components/About";
+import { AskPortfolio } from "@/components/AskPortfolio";
 import { Activity } from "@/components/Activity";
 import { Certifications } from "@/components/Certifications";
 import { Contact } from "@/components/Contact";
@@ -20,6 +21,7 @@ import { marquee, skillGroups } from "@/content/skills";
 import { socials } from "@/content/socials";
 import type { ProjectCategory } from "@/content/types";
 import { getContributions, getGitHub, getLeetCode, getMedium } from "@/lib/live";
+import { buildIndex } from "@/lib/search-index";
 import { paletteItems } from "@/lib/site";
 
 const SHORT: Record<ProjectCategory, string> = {
@@ -91,6 +93,7 @@ export default async function Home() {
         <StatsBand stats={stats} />
         <About profile={profile} facts={facts} />
         <Projects projects={projects} />
+        <AskPortfolio docs={buildIndex()} />
         <Skills groups={skillGroups} axes={axes} topStack={topStack} />
         <Journey timeline={timeline} />
         <Recognition achievements={achievements} />

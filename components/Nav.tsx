@@ -10,6 +10,7 @@ import { CommandPalette, type PaletteItem } from "./CommandPalette";
 export const NAV = [
   { id: "about", label: "About" },
   { id: "work", label: "Work" },
+  { id: "ask", label: "Ask" },
   { id: "skills", label: "Skills" },
   { id: "experience", label: "Journey" },
   { id: "certifications", label: "Certs" },

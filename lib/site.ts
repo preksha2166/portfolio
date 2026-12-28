@@ -10,6 +10,7 @@ export function paletteItems(): PaletteItem[] {
       ["About", "#about"],
       ["Featured work", "#work"],
       ["All projects", "#projects"],
+      ["Ask my portfolio", "#ask"],
       ["Skills", "#skills"],
       ["Journey", "#experience"],
       ["Hackathons & recognition", "#achievements"],
