@@ -20,7 +20,9 @@ export function ProjectVisual({
   priority?: boolean;
 }) {
   if (!p.image) return <ProjectCover project={p} className={cn("block", className)} />;
-  const host = (p.links?.find((l) => /live|demo/i.test(l.label))?.href ?? p.repo ?? "").replace(/^https?:\/\//, "").replace(/\/$/, "");
+  const live = p.links?.find((l) => /live|demo/i.test(l.label))?.href;
+  // no public demo: say so honestly instead of showing a made-up address
+  const host = live ? live.replace(/^https?:\/\//, "").replace(/\/$/, "") : "localhost · local demo";
   return (
     <div className={cn("relative overflow-hidden", className)}>
       <ProjectCover project={p} className="absolute inset-0 h-full w-full" />

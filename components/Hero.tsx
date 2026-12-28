@@ -96,7 +96,7 @@ export function Hero({ profile, socials, chips }: { profile: Profile; socials: S
             className="mt-7 flex h-9 items-center gap-3 text-lg sm:text-xl"
           >
             <span className="text-muted">Currently:</span>
-            <span className="relative inline-flex h-9 min-w-[16ch] items-center overflow-hidden">
+            <span className="relative inline-flex h-9 min-w-[16ch] flex-1 items-center overflow-x-visible overflow-y-clip">
               <AnimatePresence mode="wait">
                 <motion.span
                   key={i}

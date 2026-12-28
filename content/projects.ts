@@ -12,6 +12,7 @@ export const projects: Project[] = [
   // ───────────────────────── FEATURED ─────────────────────────
   {
     slug: "hybrid-rag-eval",
+    image: "/projects/hybrid-rag-eval.webp",
     title: "hybrid-rag-eval",
     tagline: "Enterprise RAG that measures itself and blocks regressions in CI",
     description:
@@ -133,6 +134,7 @@ export const projects: Project[] = [
   },
   {
     slug: "tally",
+    image: "/projects/tally.webp",
     title: "TAlly",
     tagline: "Private, on-device AI grading copilot for teaching assistants",
     description:

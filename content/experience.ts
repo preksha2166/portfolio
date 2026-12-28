@@ -76,7 +76,7 @@ export const timeline: TimelineItem[] = [
   },
   {
     kind: "work",
-    title: "Finance & Marketing Intern",
+    title: "Finance Intern",
     org: "FocusWealth",
     place: "Remote",
     start: "2025-01",
@@ -89,7 +89,7 @@ export const timeline: TimelineItem[] = [
     title: "B.E. in Artificial Intelligence & Data Science",
     org: "Shah & Anchor Kutchhi Engineering College (University of Mumbai)",
     place: "Mumbai, India",
-    start: "2022-01",
+    start: "2022",
     end: "2026-05",
     points: ["CGPA 9.68 / 10.", "Co-inventor on a filed patent for a personalized, adaptive AI tutoring system."],
     tags: ["CGPA 9.68"],
