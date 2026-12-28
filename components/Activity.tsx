@@ -145,7 +145,10 @@ function Donut({ lc }: { lc: LeetCodeStats }) {
         {segs.map((s) => (
           <li key={s.k}>
             <div className="mb-1 flex justify-between text-sm">
-              <span style={{ color: s.c }}>{s.k}</span>
+              <span className="inline-flex items-center gap-1.5 text-fg-2">
+                <span className="size-2 rounded-full" style={{ background: s.c }} />
+                {s.k}
+              </span>
               <span className="font-mono text-xs text-muted">
                 <span className="text-fg">{s.v}</span> / {compact(s.total)}
               </span>
