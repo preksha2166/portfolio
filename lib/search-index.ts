@@ -54,7 +54,7 @@ export function buildIndex(): Doc[] {
       id: `a-${i}`,
       kind: "Achievement",
       title: a.title,
-      text: `${a.kind}: ${a.title}. ${a.detail}`,
+      text: `${a.detail} (${a.kind === "hackathon" ? "Hackathon" : a.kind[0].toUpperCase() + a.kind.slice(1)}: ${a.title})`,
       href: a.project ? `/projects/${a.project}` : "/#achievements",
     }),
   );
