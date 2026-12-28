@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Calendar, Layers, Trophy, Users } from "lucide-react";
 import { BrandIcon } from "@/components/BrandIcon";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
-import { CATEGORY_COLORS, ProjectCover } from "@/components/ProjectCover";
+import { CATEGORY_COLORS } from "@/components/ProjectCover";
+import { ProjectVisual } from "@/components/ProjectVisual";
 import { profile } from "@/content/profile";
 import { projects } from "@/content/projects";
 import { paletteItems } from "@/lib/site";
@@ -100,11 +100,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           </div>
 
           <div className="mt-12 overflow-hidden rounded-[32px] border border-line">
-            {p.image ? (
-              <Image src={p.image} alt={`${p.title} screenshot`} width={1600} height={1000} className="h-auto w-full" priority />
-            ) : (
-              <ProjectCover project={p} className="aspect-[16/8] h-auto w-full" />
-            )}
+            <ProjectVisual p={p} variant="hero" priority className="aspect-[16/10] w-full sm:aspect-[16/8]" />
           </div>
 
           <div className="mt-14 grid gap-12 lg:grid-cols-[1fr_320px]">
@@ -165,7 +161,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
               <div className="grid gap-4 md:grid-cols-3">
                 {related.map((r) => (
                   <Link key={r.slug} href={`/projects/${r.slug}`} className="card group overflow-hidden transition-all hover:-translate-y-1 hover:border-line-strong">
-                    <ProjectCover project={r} className="aspect-[16/9] h-auto w-full" />
+                    <ProjectVisual p={r} className="aspect-[16/9] w-full" />
                     <div className="p-5">
                       <p className="font-semibold">{r.title}</p>
                       <p className="mt-1 text-sm text-muted">{r.tagline}</p>

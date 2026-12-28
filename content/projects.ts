@@ -55,6 +55,7 @@ export const projects: Project[] = [
   },
   {
     slug: "visashield",
+    image: "/projects/visashield.webp",
     title: "VisaShield",
     tagline: "Scam detector for international students, with injection-proof verdicts",
     description:
@@ -80,6 +81,7 @@ export const projects: Project[] = [
   },
   {
     slug: "kharcha",
+    image: "/projects/kharcha.webp",
     title: "Kharcha",
     tagline: "An AI money copilot that pays only inside limits you approved",
     description:
@@ -105,6 +107,7 @@ export const projects: Project[] = [
   },
   {
     slug: "signalsift",
+    image: "/projects/signalsift.webp",
     title: "SignalSift",
     tagline: "Customer-interview synthesis agent with verified quotes and a human checkpoint",
     description:
@@ -150,6 +153,7 @@ export const projects: Project[] = [
   },
   {
     slug: "engagement-vs-learning",
+    image: "/projects/engagement-vs-learning.webp",
     title: "Engagement vs. Learning",
     tagline: "Off-policy audit of an AI tutor recommender on 22k learners",
     description:
@@ -195,6 +199,7 @@ export const projects: Project[] = [
   // ───────────────────────── ALL OTHER PROJECTS ─────────────────────────
   {
     slug: "deadline-reaper",
+    image: "/projects/deadline-reaper.webp",
     title: "Deadline Reaper",
     tagline: "Grade-rescue planner built spec-first with an AI IDE",
     description:

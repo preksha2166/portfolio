@@ -1,23 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, Search, Trophy, Users } from "lucide-react";
 import { useMemo, useState } from "react";
 import type { Project } from "@/content/types";
 import { cn } from "@/lib/utils";
 import { BrandIcon } from "./BrandIcon";
-import { CATEGORY_COLORS, ProjectCover } from "./ProjectCover";
+import { CATEGORY_COLORS } from "./ProjectCover";
+import { ProjectVisual } from "./ProjectVisual";
 import { Reveal, Section, SectionHeading, onSpotlightMove } from "./ui";
-
-function Cover({ p, className }: { p: Project; className?: string }) {
-  if (p.image)
-    return (
-      <Image src={p.image} alt={`${p.title} screenshot`} width={1200} height={750} className={cn("object-cover", className)} />
-    );
-  return <ProjectCover project={p} className={className} />;
-}
 
 function LinkRow({ p, small = false }: { p: Project; small?: boolean }) {
   return (
@@ -84,7 +76,7 @@ function FeaturedCard({ p, big = false, index }: { p: Project; big?: boolean; in
     >
       <Link href={`/projects/${p.slug}`} className="absolute inset-0 z-[1]" aria-label={`Read the ${p.title} case study`} />
       <div className="relative overflow-hidden">
-        <Cover p={p} className={cn("block h-auto w-full transition-transform duration-700 group-hover:scale-[1.04]", big ? "aspect-[16/10] md:aspect-[2/1] lg:aspect-[5/2]" : "aspect-[16/10]")} />
+        <ProjectVisual p={p} priority={big} className={cn("w-full transition-transform duration-700 group-hover:scale-[1.03]", big ? "aspect-[16/10] md:aspect-[2/1] lg:aspect-[5/2]" : "aspect-[16/10]")} />
         <div className="absolute top-4 left-4 flex gap-2">
           <span className="glass rounded-full px-3 py-1 text-[11px] font-medium text-fg">
             <span className="mr-1.5 inline-block size-1.5 rounded-full align-middle" style={{ background: c1 }} />
@@ -171,7 +163,7 @@ function SmallCard({ p }: { p: Project }) {
     >
       <Link href={`/projects/${p.slug}`} className="absolute inset-0 z-[1]" aria-label={`Details for ${p.title}`} />
       <div className="relative h-32 overflow-hidden border-b border-line">
-        <Cover p={p} className="h-full w-full scale-110 opacity-80 transition-all duration-700 group-hover:scale-125 group-hover:opacity-100" />
+        <ProjectVisual p={p} variant="thumb" className="h-full w-full opacity-85 transition-all duration-700 group-hover:scale-105 group-hover:opacity-100" />
         <span className="glass absolute top-3 left-3 rounded-full px-2.5 py-0.5 text-[10px] text-fg">
           <span className="mr-1 inline-block size-1.5 rounded-full align-middle" style={{ background: c1 }} />
           {p.category}
