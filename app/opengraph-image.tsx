@@ -20,18 +20,27 @@ export default async function Image() {
   ];
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", background: "#07070c", color: "#eeeef3", fontFamily: "sans-serif", position: "relative" }}>
-        <div style={{ position: "absolute", top: -200, left: 300, width: 900, height: 600, borderRadius: 9999, background: "radial-gradient(closest-side, rgba(167,139,250,0.35), transparent)", display: "flex" }} />
-        <div style={{ position: "absolute", bottom: -250, right: -100, width: 700, height: 600, borderRadius: 9999, background: "radial-gradient(closest-side, rgba(251,113,133,0.3), transparent)", display: "flex" }} />
+      <div
+        style={{
+          width: "100%",
+          height: "100%",
+          display: "flex",
+          backgroundColor: "#07070c",
+          backgroundImage:
+            "radial-gradient(circle at 30% -10%, rgba(167,139,250,0.38), rgba(7,7,12,0) 55%), radial-gradient(circle at 100% 100%, rgba(251,113,133,0.30), rgba(7,7,12,0) 50%), radial-gradient(circle at 0% 100%, rgba(34,211,238,0.18), rgba(7,7,12,0) 45%)",
+          color: "#eeeef3",
+          fontFamily: "sans-serif",
+        }}
+      >
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "64px 0 64px 72px", width: 760 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 12, fontSize: 22, color: "#8d8da3" }}>
             <div style={{ width: 12, height: 12, borderRadius: 9999, background: "#34d399", display: "flex" }} />
-            Open to AI / ML / FDE roles · 2027
+            {profile.availability || "AI / ML Engineer"}
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ fontSize: 76, fontWeight: 700, letterSpacing: -2, lineHeight: 1.02 }}>{profile.name}</div>
-            <div style={{ fontSize: 34, marginTop: 18, color: "#c4c4d2", display: "flex" }}>
-              AI Engineer · ML Engineer · Forward Deployed Engineer
+            <div style={{ fontSize: 30, marginTop: 18, color: "#c4c4d2", display: "flex" }}>
+              AI · ML · Forward Deployed Engineer
             </div>
             <div
               style={{

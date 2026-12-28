@@ -44,8 +44,11 @@ function Motif({ category, seed, c1, c2, hub }: { category: ProjectCategory; see
     }
     case "AI Agents & LLMs": {
       const center = { x: 400, y: 250 };
-      const sats = Array.from({ length: 6 }, (_, i) => {
-        const a = (i / 6) * Math.PI * 2 + r() * 0.4;
+      const n = 4 + Math.floor(r() * 4);
+      const glyph = Math.floor(r() * 4);
+      const spin = r() * Math.PI;
+      const sats = Array.from({ length: n }, (_, i) => {
+        const a = (i / n) * Math.PI * 2 + spin + r() * 0.3;
         const d = 150 + r() * 40;
         return { x: round(center.x + Math.cos(a) * d * 1.35), y: round(center.y + Math.sin(a) * d * 0.85) };
       });
@@ -62,14 +65,34 @@ function Motif({ category, seed, c1, c2, hub }: { category: ProjectCategory; see
           ))}
           <circle cx={center.x} cy={center.y} r={58} fill={c1} opacity={0.18} />
           <circle cx={center.x} cy={center.y} r={40} fill={`url(#${hub})`} />
-          <path d={`M${center.x - 14} ${center.y + 2} l10 10 l20 -22`} stroke="#fff" strokeWidth={6} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+          {glyph === 0 && (
+            <path d={`M${center.x - 14} ${center.y + 2} l10 10 l20 -22`} stroke="#fff" strokeWidth={6} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+          )}
+          {glyph === 1 && (
+            <path d={`M${center.x} ${center.y - 20} L${center.x + 6} ${center.y - 6} L${center.x + 20} ${center.y} L${center.x + 6} ${center.y + 6} L${center.x} ${center.y + 20} L${center.x - 6} ${center.y + 6} L${center.x - 20} ${center.y} L${center.x - 6} ${center.y - 6} Z`} fill="#fff" />
+          )}
+          {glyph === 2 && (
+            <g fill="#fff">
+              <rect x={center.x - 18} y={center.y - 14} width={36} height={24} rx={8} />
+              <path d={`M${center.x - 8} ${center.y + 10} l-6 10 l14 -10 z`} />
+            </g>
+          )}
+          {glyph === 3 && <path d={`M${center.x + 4} ${center.y - 22} L${center.x - 12} ${center.y + 4} H${center.x} L${center.x - 4} ${center.y + 22} L${center.x + 12} ${center.y - 4} H${center.x} Z`} fill="#fff" />}
         </g>
       );
     }
     case "Machine Learning": {
-      const layers = [4, 6, 6, 3];
+      const options = [
+        [4, 6, 6, 3],
+        [3, 5, 5, 5, 2],
+        [5, 7, 4, 2],
+        [3, 6, 3],
+        [6, 4, 6, 4, 1],
+      ];
+      const layers = options[Math.floor(r() * options.length)];
+      const span = 420 / (layers.length - 1);
       const pts = layers.map((n, li) =>
-        Array.from({ length: n }, (_, k) => ({ x: 190 + li * 140, y: 250 + (k - (n - 1) / 2) * 52 })),
+        Array.from({ length: n }, (_, k) => ({ x: round(190 + li * span), y: 250 + (k - (n - 1) / 2) * 48 })),
       );
       return (
         <g>
@@ -171,7 +194,8 @@ function Motif({ category, seed, c1, c2, hub }: { category: ProjectCategory; see
 export function ProjectCover({ project, className }: { project: Project; className?: string }) {
   const seed = hash(project.slug);
   const r = rng(seed);
-  const [c1, c2] = CATEGORY_COLORS[project.category] ?? ["#a78bfa", "#22d3ee"];
+  const [a, b] = CATEGORY_COLORS[project.category] ?? ["#a78bfa", "#22d3ee"];
+  const [c1, c2] = seed % 2 ? [a, b] : [b, a];
   const id = `p${seed.toString(36)}`;
   const blobs = Array.from({ length: 3 }, (_, i) => ({ x: r() * 800, y: r() * 500, s: 180 + r() * 180, c: i % 2 ? c2 : c1 }));
   const stars = Array.from({ length: 40 }, () => ({ x: r() * 800, y: r() * 500, o: r() * 0.5 }));
