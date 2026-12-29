@@ -1,0 +1,27 @@
+{
+  "name": "portfolio-promo-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "capture": "node capture/capture.mjs && python capture/convert.py",
+    "studio": "remotion studio",
+    "render:landscape": "remotion render Landscape out/raw-16x9.mp4 --codec=h264 --crf=16 && node finalize.mjs out/raw-16x9.mp4 out/preksha-portfolio-16x9.mp4",
+    "render:portrait": "remotion render Portrait out/raw-4x5.mp4 --codec=h264 --crf=16 && node finalize.mjs out/raw-4x5.mp4 out/preksha-portfolio-4x5.mp4",
+    "render": "npm run render:landscape && npm run render:portrait"
+  },
+  "dependencies": {
+    "@remotion/bundler": "^4.0.552",
+    "@remotion/cli": "^4.0.552",
+    "@remotion/google-fonts": "^4.0.552",
+    "@remotion/renderer": "^4.0.552",
+    "@remotion/transitions": "^4.0.552",
+    "@types/react": "^19.3.4",
+    "lucide-react": "^1.96.0",
+    "playwright": "^1.66.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "remotion": "^4.0.552",
+    "simple-icons": "^16.42.0",
+    "typescript": "^7.1.2"
+  }
+}

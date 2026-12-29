@@ -45,3 +45,8 @@ next-env.d.ts
 
 # original source photo (the site uses public/images)
 /photos/
+
+# promo video: dependencies, raw captures and rendered output
+/promo-video/node_modules/
+/promo-video/out/
+/promo-video/capture/raw/
