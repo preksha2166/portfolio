@@ -1,6 +1,6 @@
 # Portfolio promo video
 
-An ~80-second video of the portfolio with no voiceover, built with [Remotion](https://www.remotion.dev) (React → MP4).
+An ~82-second video of the portfolio with no voiceover, built with [Remotion](https://www.remotion.dev) (React → MP4).
 Every screen in it is a real capture of the site, so it stays honest and is easy to refresh when the site changes.
 
 | File (in `out/`)                 | Size        | Use it on                                                     |
@@ -41,5 +41,7 @@ That opens Remotion Studio, a timeline preview in the browser. The words and num
 - `src/scenes/Features.tsx`: the 8 "what makes it advanced" scenes
 - `src/scenes/Closing.tsx`: projects, motto, hackathons, the full-page scroll, outro
 - `src/Main.tsx`: scene order, lengths and transitions
+
+Project and passage counts are read from the site itself (`src/site.ts` imports `content/projects.ts` and `lib/search-index.ts`), so they stay right when you add a project. The project montage in `src/scenes/Closing.tsx` is a hand-picked list.
 
 `node stills.mjs Landscape 500 900` renders single frames to `out/stills/` for a quick check.

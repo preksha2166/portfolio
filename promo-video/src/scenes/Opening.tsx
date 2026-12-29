@@ -2,6 +2,7 @@ import React from "react";
 import { AbsoluteFill, Img, staticFile, useCurrentFrame } from "remotion";
 import { BrowserFrame, Headline, Kicker, Pill, Pop, Sub, Typed } from "../components/ui";
 import { C, GRAD, enter, lerp, mono, sans, useL } from "../theme";
+import { PROJECT_COUNT } from "../site";
 
 const Center: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> = ({ children, style }) => (
   <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", flexDirection: "column", ...style }}>{children}</AbsoluteFill>
@@ -197,7 +198,7 @@ export const SiteReveal: React.FC = () => {
 
 /* ── 4. About me: numbers ──────────────────────────── */
 const STATS: { v: number; dec?: number; suffix?: string; label: string }[] = [
-  { v: 28, label: "projects shipped" },
+  { v: PROJECT_COUNT, label: "projects shipped" },
   { v: 12, label: "hackathons" },
   { v: 1, label: "patent filed" },
   { v: 54, label: "certifications" },

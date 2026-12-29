@@ -3,16 +3,18 @@ import { AbsoluteFill, Img, staticFile, useCurrentFrame } from "remotion";
 import { siGithub, siMedium } from "simple-icons";
 import { Headline, Kicker, Pill, Pop, Sub } from "../components/ui";
 import { C, GRAD, enter, lerp, mono, sans, serif, useL } from "../theme";
+import { PROJECT_COUNT } from "../site";
 
 /* ── Projects montage ──────────────────────────────── */
 export type Project = { img: string; title: string; tagline: string; cat: string; event?: string; value: string; label: string; n: number };
 export const PROJECTS: Project[] = [
   { n: 1, img: "projects/hybrid-rag-eval.webp", title: "hybrid-rag-eval", cat: "RAG & Search", tagline: "Enterprise RAG that measures itself and blocks regressions in CI", value: "0.950", label: "nDCG@10" },
   { n: 2, img: "projects/flake-doctor.jpg", title: "flake-doctor", cat: "Developer Tools", event: "Northeastern Seattle Showcase", tagline: "Finds flaky pytest tests in CI history, then proves the fix", value: "2k+", label: "PyPI downloads" },
-  { n: 3, img: "projects/visashield.webp", title: "VisaShield", cat: "Security", event: "ForgeHacks 2026", tagline: "Scam detector for international students, with injection-proof verdicts", value: "0.899", label: "F1 score" },
-  { n: 4, img: "projects/kharcha.webp", title: "Kharcha", cat: "AI Agents", event: "PayPal AI Hackathon 2026", tagline: "An AI money copilot that pays only inside limits you approved", value: "6", label: "payment guard rules" },
-  { n: 5, img: "projects/signalsift.webp", title: "SignalSift", cat: "AI Agents", event: "HETIC AI Agents for Founders", tagline: "Interview-synthesis agent with verified quotes and a human checkpoint", value: "100%", label: "quotes verified in code" },
-  { n: 6, img: "projects/tally.webp", title: "TAlly", cat: "On-device AI", event: "Google #BuildHybridAI 2026", tagline: "Private, on-device Gemini Nano grading copilot for teaching assistants", value: "0", label: "raw answers sent to cloud" },
+  { n: 3, img: "projects/langgraph-resilient-agents.webp", title: "Resilient Agents", cat: "AI Agents", tagline: "A LangGraph multi-agent pipeline that keeps working when its parts fail", value: "24/24", label: "chaos scenarios passed" },
+  { n: 4, img: "projects/visashield.webp", title: "VisaShield", cat: "Security", event: "ForgeHacks 2026", tagline: "Scam detector for international students, with injection-proof verdicts", value: "0.899", label: "F1 score" },
+  { n: 5, img: "projects/kharcha.webp", title: "Kharcha", cat: "AI Agents", event: "PayPal AI Hackathon 2026", tagline: "An AI money copilot that pays only inside limits you approved", value: "6", label: "payment guard rules" },
+  { n: 6, img: "projects/signalsift.webp", title: "SignalSift", cat: "AI Agents", event: "HETIC AI Agents for Founders", tagline: "Interview-synthesis agent with verified quotes and a human checkpoint", value: "100%", label: "quotes verified in code" },
+  { n: 7, img: "projects/tally.webp", title: "TAlly", cat: "On-device AI", event: "Google #BuildHybridAI 2026", tagline: "Private, on-device Gemini Nano grading copilot for teaching assistants", value: "0", label: "raw answers sent to cloud" },
 ];
 
 export const ProjectCard: React.FC<{ p: Project }> = ({ p: pr }) => {
@@ -67,7 +69,7 @@ export const ProjectCard: React.FC<{ p: Project }> = ({ p: pr }) => {
       <div style={{ position: "absolute", top: p(80, 70), left: p(80, 120), right: p(80, 120), display: "flex", justifyContent: "space-between", alignItems: "center" }}>
         <Kicker index="09" label="Selected work" />
         <span style={{ fontFamily: mono, fontSize: 22, color: C.muted, letterSpacing: "0.1em" }}>
-          <span style={{ color: C.fg }}>{String(pr.n).padStart(2, "0")}</span> / 06 of 28
+          <span style={{ color: C.fg }}>{String(pr.n).padStart(2, "0")}</span> / {String(PROJECTS.length).padStart(2, "0")} of {PROJECT_COUNT}
         </span>
       </div>
       {portrait ? (
@@ -153,7 +155,7 @@ export const FullScroll: React.FC = () => {
   const f = useCurrentFrame();
   const { p, portrait, height } = useL();
   const w = p(820, 900);
-  const imgH = w * (12689 / 900);
+  const imgH = w * (12704 / 900); // public/img/fullpage.jpg is 900 × 12704
   const scroll = lerp(f, [0, 120], [0, imgH - height * 1.6]);
   const t = enter(f, 0, 30);
   return (
@@ -182,7 +184,7 @@ export const FullScroll: React.FC = () => {
         }}
       />
       <div style={{ position: "absolute", left: p(80, 130), top: p(120, 0), bottom: p(undefined, 0), display: "flex", flexDirection: "column", justifyContent: "center", width: p(920, 760) }}>
-        <Kicker label="11 sections · 28 projects" />
+        <Kicker label={`11 sections · ${PROJECT_COUNT} projects`} />
         <div style={{ height: 24 }} />
         <Headline parts={[{ t: "All of it," }, { t: "one scroll.", accent: true, br: true }]} size={p(100, 120)} delay={4} />
       </div>

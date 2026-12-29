@@ -7,7 +7,7 @@ Drafts to start from. Change anything that doesn't sound like you.
 | Platform  | File                       | Notes                                                                                     |
 | --------- | -------------------------- | ----------------------------------------------------------------------------------------- |
 | LinkedIn  | `preksha-portfolio-4x5.mp4` | 4:5 fills more of the phone feed. Upload it natively (not a YouTube link). Pick a cover frame like the "AI suggests, code decides" card. |
-| X/Twitter | `preksha-portfolio-16x9.mp4` | 80 s, inside the 2 min 20 s limit for non-Premium accounts. Put the link in the first reply.             |
+| X/Twitter | `preksha-portfolio-16x9.mp4` | 82 s, inside the 2 min 20 s limit for non-Premium accounts. Put the link in the first reply.             |
 | Reddit    | `preksha-portfolio-16x9.mp4` | Upload natively. Read each subreddit's self-promotion rules first. r/webdev only allows these on Showoff Saturday. |
 | Medium    | YouTube link               | Medium can't host video files. Upload the 16:9 file to YouTube (it can be unlisted) and paste the link on its own line in the story. Medium embeds it. |
 
@@ -19,10 +19,10 @@ I rebuilt my portfolio as a product, not a page of links.
 
 A few things it does that most portfolios don't:
 
-🔎 **Ask my portfolio.** A retrieval engine that runs in your browser (BM25 over 163 passages). There's no LLM, so it can't make anything up, and every answer links to its source.
+🔎 **Ask my portfolio.** A retrieval engine that runs in your browser (BM25 over 168 passages). There's no LLM, so it can't make anything up, and every answer links to its source.
 ⌨️ **Ctrl K** jumps to any section, project or profile.
 📈 **Live numbers.** GitHub, LeetCode and Medium refresh every hour, with a saved snapshot so the page never breaks.
-📊 **Skills counted, not claimed.** The charts are computed from the 28 projects on the site.
+📊 **Skills counted, not claimed.** The charts are computed from the 29 projects on the site.
 🧩 **Every project gets its own page**, plus its own share image, search entry and structured data.
 🌗 Dark and light themes, both checked with an axe accessibility audit.
 
@@ -43,7 +43,7 @@ Most portfolios are a page of links.
 
 I made mine a product: you can ask it questions (retrieval in the browser, no LLM), press Ctrl K to jump anywhere, and the stats update themselves.
 
-80 seconds, no voiceover 👇
+82 seconds, no voiceover 👇
 
 **First reply:**
 prekshadewoolkar.vercel.app
@@ -59,7 +59,7 @@ Built with Next.js 16, React 19, Tailwind 4 and Motion. Every word lives in one 
 **Body:**
 I'm an AI/ML grad student and wanted a portfolio that shows how I build things, not just a list of links. What's in it:
 
-- **Ask my portfolio:** BM25 retrieval over 163 passages from the site. It runs entirely in the browser with no LLM, so answers can only come from what's actually on the page, and each one links to its source.
+- **Ask my portfolio:** BM25 retrieval over 168 passages from the site. It runs entirely in the browser with no LLM, so answers can only come from what's actually on the page, and each one links to its source.
 - **Ctrl K command menu**, generated from the content files.
 - **Live data:** GitHub contributions, LeetCode and Medium are fetched on the server every hour, with a snapshot fallback.
 - **Skills charts are computed** from the projects instead of self-rated bars.
@@ -76,6 +76,6 @@ Feedback welcome, especially on the Ask feature.
 
 ## Medium (short intro above the embed)
 
-I rebuilt my portfolio around one idea I use in every AI project: **AI suggests, code decides.** Here's an 80-second tour.
+I rebuilt my portfolio around one idea I use in every AI project: **AI suggests, code decides.** Here's an 82-second tour.
 
 *(paste the YouTube link on its own line here)*

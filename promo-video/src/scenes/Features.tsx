@@ -4,6 +4,7 @@ import { CornerDownLeft, Sparkles } from "lucide-react";
 import { siNextdotjs, siReact, siTailwindcss, siTypescript, siVercel } from "simple-icons";
 import { BrowserFrame, Headline, KeyCap, Kicker, Part, Phone, Pill, Pop, Sub, Typed } from "../components/ui";
 import { C, GRAD, enter, lerp, mono, sans, useL } from "../theme";
+import { PASSAGE_COUNT, PROJECT_COUNT } from "../site";
 
 /** Text column + visual. Landscape: side by side. Portrait: stacked. */
 const FeatureLayout: React.FC<{ index: string; label: string; title: Part[]; sub: React.ReactNode; visual: React.ReactNode; extra?: React.ReactNode }> = ({
@@ -83,7 +84,7 @@ export const FeatAsk: React.FC = () => {
       index="01"
       label="Ask my portfolio"
       title={[{ t: "Recruiters can" }, { t: "ask it.", accent: true, br: true }]}
-      sub="A retrieval engine that runs in the browser: BM25 over 163 passages. No LLM, so it can't make things up, and every answer links to its source."
+      sub={`A retrieval engine that runs in the browser: BM25 over ${PASSAGE_COUNT} passages. No LLM, so it can't make things up, and every answer links to its source.`}
       visual={
         <div style={{ width: vw, display: "flex", flexDirection: "column", gap: 24 }}>
           <Pop delay={10}>
@@ -220,10 +221,10 @@ export const FeatSkills: React.FC = () => {
       index="04"
       label="Skills"
       title={[{ t: "Skills counted," }, { t: "not claimed.", accent: true, br: true }]}
-      sub="The radar and the usage bars are computed from the 28 projects on the site. No self-rated progress bars."
+      sub={`The radar and the usage bars are computed from the ${PROJECT_COUNT} projects on the site. No self-rated progress bars.`}
       visual={
         <Enter3D>
-          <BrowserFrame src="img/skills.jpg" url="prekshadewoolkar.vercel.app/#skills" width={vw} height={vh - 80} zoom={lerp(f, [10, 120], [1.0, 1.07])} origin="50% 45%" scroll={vw * 0.205} />
+          <BrowserFrame src="img/skills.jpg" url="prekshadewoolkar.vercel.app/#skills" width={vw} height={vh - 80} zoom={lerp(f, [10, 120], [1.0, 1.07])} origin="50% 45%" scroll={vw * 0.225} />
         </Enter3D>
       }
     />
