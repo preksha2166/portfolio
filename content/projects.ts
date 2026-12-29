@@ -55,6 +55,26 @@ export const projects: Project[] = [
     metric: { value: "2k+", label: "PyPI downloads" },
   },
   {
+    slug: "langgraph-resilient-agents",
+    image: "/projects/langgraph-resilient-agents.webp",
+    title: "Resilient Agents",
+    tagline: "A LangGraph multi-agent pipeline that keeps working when its parts fail",
+    description:
+      "A planner → parallel workers → judge research pipeline on LangGraph where every production failure (timeouts, 429s, provider outages, hallucinated answers, crashed workers, search outages, a process dying mid-run) is injected on purpose, detected, handled and recorded. The LLM judge only scores; a deterministic policy decides whether to accept, retry, re-plan, ship a degraded answer that states its gaps, or fail honestly. An eval harness measures every safety net against a naive baseline.",
+    highlights: [
+      "Met the expected outcome in 24/24 simulated chaos scenarios vs 8/24 for a naive pipeline; CI fails the build if any scenario regresses",
+      "Model router with per-role fallback chains, circuit breakers, jittered backoff, JSON self-repair and a token bucket sized to Groq's quota",
+      "Crashed runs resume from a SQLite checkpoint without re-running finished workers, asserted in a test",
+      "First live Groq + Tavily run reported unedited (22/24 answered, $0.05 total); each of its 9 misses traced to a root cause and fixed",
+    ],
+    stack: ["Python", "LangGraph", "Groq (gpt-oss)", "Tavily", "FastAPI", "SQLite", "Pydantic", "GitHub Actions"],
+    category: "AI Agents & LLMs",
+    year: 2026,
+    repo: "https://github.com/preksha2166/langgraph-resilient-agents",
+    featured: true,
+    metric: { value: "24/24", label: "chaos scenarios passed" },
+  },
+  {
     slug: "visashield",
     image: "/projects/visashield.webp",
     title: "VisaShield",

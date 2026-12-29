@@ -3,6 +3,8 @@
 Personal portfolio for AI / ML / Forward Deployed Engineer roles.
 Next.js 16 · React 19 · Tailwind CSS 4 · Motion · deployed on Vercel.
 
+**Live site: [prekshadewoolkar.vercel.app](https://prekshadewoolkar.vercel.app)**
+
 - **Every word on the site lives in [`/content`](content/).** You never need to touch the components to add a project, a skill, a certificate or a job.
 - **Live numbers** (GitHub contributions, LeetCode, Medium articles) are fetched on the server and refreshed every hour, with a saved snapshot as a fallback, so the page never breaks if a service is down.
 - **Every project gets its own page** at `/projects/<slug>`, its own entry in the Ctrl/⌘ K search, the sitemap and the charts, automatically.
