@@ -22,9 +22,11 @@ npm run dev
 
 Open http://localhost:3000. Edits to files in `/content` show up instantly.
 
-Before you deploy, make sure this passes (it catches typos in the content files):
+Before you deploy, make sure these pass (the build catches typos in the content files). CI runs the same three on every push and PR:
 
 ```powershell
+npm run lint
+npm run typecheck
 npm run build
 ```
 
