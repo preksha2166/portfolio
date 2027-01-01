@@ -1,5 +1,7 @@
 # Preksha Dewoolkar — Portfolio
 
+[![CI](https://github.com/preksha2166/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/preksha2166/portfolio/actions/workflows/ci.yml)
+
 Personal portfolio for AI / ML / Forward Deployed Engineer roles.
 Next.js 16 · React 19 · Tailwind CSS 4 · Motion · deployed on Vercel.
 
@@ -20,9 +22,11 @@ npm run dev
 
 Open http://localhost:3000. Edits to files in `/content` show up instantly.
 
-Before you deploy, make sure this passes (it catches typos in the content files):
+Before you deploy, make sure these pass (the build catches typos in the content files). CI runs the same three on every push and PR:
 
 ```powershell
+npm run lint
+npm run typecheck
 npm run build
 ```
 
