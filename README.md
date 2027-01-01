@@ -100,3 +100,7 @@ components/     sections of the page
 lib/live.ts     live GitHub / LeetCode / Medium fetching with caching
 public/         photo (images/) and project screenshots (projects/)
 ```
+
+## License
+
+The code is [MIT](LICENSE): reuse the components, layout and data loading freely. My personal content (everything in `content/` except `types.ts`, and the images in `public/`) is not part of that license, so please replace it with your own.
