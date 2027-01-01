@@ -1,5 +1,7 @@
 # Preksha Dewoolkar — Portfolio
 
+[![CI](https://github.com/preksha2166/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/preksha2166/portfolio/actions/workflows/ci.yml)
+
 Personal portfolio for AI / ML / Forward Deployed Engineer roles.
 Next.js 16 · React 19 · Tailwind CSS 4 · Motion · deployed on Vercel.
 
